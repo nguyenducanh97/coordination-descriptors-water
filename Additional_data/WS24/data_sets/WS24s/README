@@ -1,0 +1,9 @@
+In labels.csv, the columns acid, base, and boiling indicate stability in those conditions (acidic aqueous solution, basic aqueous solution, and boiling water). For stability in acidic or basic aqueous solution, a pH <=4 or pH >= 10, respectively, was required for a solution to be categorized as acidic or basic.
+
+Note: for analysis in paper, PIGXAF had a water stability label of 2. The label for PIGXAF has since been corrected to 3.
+
+labels.csv has more than 911 entries, but all 911 MOFs from WS24s are in labels.csv. Other entries in labels.csv are not included in WS24s because a) they overlap with DOIs of WS14s, or b) we could not find/generate adequate CIFs for the MOFs.
+
+CCDC search: https://www.ccdc.cam.ac.uk/structures/
+
+CCDC stands for Cambridge Crystallographic Data Centre.

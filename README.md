@@ -38,4 +38,4 @@ Duc Anh Nguyen, Hongrae Im and Am Jang, Department of Global Smart City, Sungkyu
 
 
 ## Additional data
-`Additional_data/` holds unmodified copies of the WS24 files used here (CC BY 4.0, Terrones et al.) and links to the other published sources. See `Additional_data/README.md`. The licence of those files and their authors' credit are as stated there.
+`Additional_data/` holds the WS24 files used here, unpacked into folders (CC BY 4.0, Terrones et al.) and links to the other published sources. See `Additional_data/README.md`. The licence of those files and their authors' credit are as stated there.

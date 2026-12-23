@@ -1,0 +1,7 @@
+In labels.csv, stability_label and confidence are taken from https://doi.org/10.1021/cr5002589. The columns acid, base, and boiling indicate stability in those conditions (acidic aqueous solution, basic aqueous solution, and boiling water) and were informed using the SI of the same paper. For stability in acidic or basic aqueous solution, a pH <=4 or pH >= 10, respectively, was required for a solution to be categorized as acidic or basic.
+
+In the column stability_label, 1, 2, 3, and 4 correspond to U, LK, HK, and TS, respectively.
+
+While we use labels as they are in https://doi.org/10.1021/cr5002589, we note that some of these MOFs are borderline between classes. For example, DUT-67(Zr), DUT-68(Zr), and DUT-69(Zr) are given the HK label by Burtch et al., but could definitely be classified as TS given their stability in acid for 3 days. Similarly, UTSA-16 is given a label of HK by Burtch et al., but it could easily be classified as LK, as the MOF was only exposed to air.
+
+CCDC stands for Cambridge Crystallographic Data Centre.

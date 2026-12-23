@@ -4,13 +4,7 @@ The material here and linked below was reproduced from G. Terrones, S.-P. Huang,
 
 ## Included: WS24 (folder `WS24/`)
 
-- `data_sets.zip`, `features.zip` and `README` are unmodified copies, downloaded on 23 December 2026. The other files of the record (`models.zip`, `genetic_algorithm.zip`) are not used in this work and are not copied.
-
-| File | MD5 |
-|---|---|
-| data_sets.zip | fbb255e70fa6e446f4a7ce03e7115099 |
-| features.zip | 6d8a25db1d7da1e03f53203555c0590c |
-| README | 7f1e0ff5fa6102faf1daf9923ac14e07 |
+- The folders `WS24/data_sets/` and `WS24/features/` hold the contents of `data_sets.zip` and `features.zip`, downloaded on 23 December 2026. Changes made here: the archives were unpacked and the macOS metadata files (`__MACOSX`, `.DS_Store`) were left out. The data files and `WS24/README` are otherwise unmodified. The other files of the record (`models.zip`, `genetic_algorithm.zip`) are not used in this work and are not copied.
 
 ## Linked
 - Water sorption database (step positions and capacities, Table S7): Oppenheim and Dinca, J. Am. Chem. Soc. 146 (2024) 20615, Supporting Information, https://doi.org/10.1021/jacs.4c02743
