@@ -1,0 +1,11 @@
+framework,linker,ring,substitution,sbu,mtv_parents,bet_m2g,pore_volume_cm3g,pore_diameter_A,step_RH_pct,uptake_gg
+LAMOF-1,H2PZVDC,pyrazole,3;5,cis-trans,,1895,0.69,10.9,25,0.64
+LAMOF-2,H2TVDC,thiophene,2;5,cis,,1691,0.61,11.5,36,0.54
+LAMOF-3,H2(3;5-TVDC),thiophene,3;5,cis-trans,,1423,0.50,11.0,45,0.47
+LAMOF-4,H2FVDC,furan,2;5,cis,,1847,0.65,11.2,40,0.63
+LAMOF-5,H2(3;5-FVDC),furan,3;5,cis,,1115,0.56,9.4 and 15.2,13,0.42
+LAMOF-6,H2TZVDC,thiazole,2;5,cis,,1372,0.50,10.4,18,0.47
+LAMOF-7,muconic acid,none,,trans,,1584,0.55,11.1,53,0.61
+LAMOF-8,H2PZVDC + H2(3;5-TVDC),two linkers,,cis-trans,LAMOF-1;LAMOF-3,1738,0.62,11.0,31,0.54
+LAMOF-9,H2TVDC + H2TZVDC,two linkers,,cis,LAMOF-2;LAMOF-6,1755,0.62,11.3,26,0.60
+LAMOF-10,H2TVDC + H2(3;5-FVDC),two linkers,,cis,LAMOF-2;LAMOF-5,1469,0.54,12.2 and 15.4,32,0.51

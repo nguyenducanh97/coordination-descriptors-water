@@ -1,0 +1,6 @@
+descriptor,n,pooled_auc,within_metal_auc,metals_used,frames
+frac_donor_N,944,0.56,0.591,16,831
+frac_donor_carbox,944,0.398,0.408,16,831
+donor_pKa,875,0.56,0.58,14,754
+mu_O_per_M,944,0.541,0.504,16,831
+node_nuclearity,944,0.508,0.467,16,831

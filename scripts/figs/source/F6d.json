@@ -1,0 +1,1 @@
+{"share of studies (%)": {"columns": ["stage", "LLM involved", "Human involved", "Machine"], "data": [["Target set by", 0, 100, 0], ["Literature and planning", 100, 0, 0], ["Next experiment or design chosen by", 50, 38, 25], ["Execution", 0, 31, 69], ["Interpretation", 62, 50, 6]]}}
