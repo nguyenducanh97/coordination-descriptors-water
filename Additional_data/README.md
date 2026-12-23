@@ -1,7 +1,5 @@
 # Additional data
 
-The material here and linked below was produced by other authors. Please cite their work when you use it.
-
 ## Included: WS24 (folder `WS24/`)
 G. Terrones, S.-P. Huang, M. Rivera, S. Yue, A. Hernandez, H.J. Kulik, "Metal-Organic Framework Stability in Water and Harsh Environments from Data-Driven Models Trained on the Diverse WS24 Data Set".
 
