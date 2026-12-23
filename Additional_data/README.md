@@ -1,4 +1,4 @@
-# Third-party data
+# Additional data
 
 The material here and linked below was produced by other authors. Please cite their work when you use it.
 
