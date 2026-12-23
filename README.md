@@ -36,3 +36,6 @@ Duc Anh Nguyen, Hongrae Im and Am Jang, Department of Global Smart City, Sungkyu
 - Sorbent step positions and capacities in Table S7 were taken from the public database released with Oppenheim & Dincă, J. Am. Chem. Soc. 146 (2024) 20615 (https://doi.org/10.1021/jacs.4c02743); node charges were assigned in this work, and each entry is cited to the original publication that reported the isotherm.
 - Licence: CC BY 4.0.
 
+
+## Third-party data
+`third_party/` holds unmodified copies of the WS24 files used here (CC BY 4.0, Terrones et al.) and links to the other published sources. See `third_party/README.md`. The licence of those files and their authors' credit are as stated there.

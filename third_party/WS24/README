@@ -1,0 +1,28 @@
+.
+├── data_sets		                     
+│   ├── CIF_preparation_examples             # Example python scripts for solvent removal and functional group addition.
+│   ├── text_mining_example                  # Example python script for HTML analysis.
+│   ├── WS14s		                     # Structure files, stability information, and sources for the MOFs of the data set WS14s.
+│   │   └── CIFs                
+│   ├── WS24s	                	     # Structure files, stability/manuscript information, and sources for the MOFs of the data set WS24s, and the DOIs examined in curating WS24s.
+│   │   └── CIFs                
+│   └── validation_set                       # Structure files, stability information, and sources for the MOFs of the validation set.
+│       └── CIFs 
+├── features		                     
+│   └── example_feature_generation           # Example python scripts and CIFs for the generation of RAC and Zeo++ features.
+├── genetic_algorithm         
+│   ├── building_block_information           # Information on block compatibility with different topologies, and MOFs from which blocks were obtained.
+│   ├── building_blocks               	     # XYZ files of building blocks used in the genetic algorithm. Edges (E), nodes (N), and organic nodes (orgN).
+│   ├── conda_environment_information        # Conda environment details for environments used to run scripts for the genetic algorithm.
+│   └── fitness_func                	     # Scripts used to prepare features for MOFs, apply ML models, and generate fitness scores for MOFs.
+├── models         
+│   ├── metrics           		     # Performance metrics for models averaged over 10 train/test splits.
+│   ├── models               		     # Model information and trained models for one of the train/test splits.
+│   ├── splits                     	     # The 10 train/test splits.
+│   └── test_set_predictions                 # Test set model predictions for the 10 train/test splits.
+└── 
+
+The folder features contains the RAC and Zeo++ features for the MOFs in WS24.
+The folder genetic_algorithm contains the python scripts required to generate building blocks from MOFs, and to run the genetic algorithms.
+The folder models covers 5 different classification tasks (2-class and 4-class water, and acid, base, and boiling stability). 
+The folder models contains the python script used for model training.
