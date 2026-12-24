@@ -1,13 +1,13 @@
-"""New figure: climate-to-sorbent design charts for atmospheric water harvesting (Section 8.4).
-Characteristic-curve (Polanyi-Dubinin) model:
-  A = R T ln(p0(T)/p)            adsorption potential
-  A* = -R T_ref ln(alpha)          step potential, T_ref = 298.15 K (database isotherms near 25 C)
-  night loading  : -R T_n ln(RH_n) <= A*(alpha + d)
-  day unloading  : R T_d ln(p0(T_d)/p0(T_c)) >= A*(alpha_lo),  alpha_lo = max(alpha - d, alpha/2)
-  (vapour over the bed is held at p0(T_c) by the condenser; Kim et al., Nat. Commun. 2018)
-  Qst at the step ~ dHvap + A*  (Dubinin; thermal expansion of the adsorbate neglected)
-p0(T): Wagner & Pruss, J. Phys. Chem. Ref. Data 31 (2002) 387.
-Sorbents: Table S7 (301 measured, Oppenheim & Dinca database)."""
+# Climate-to-sorbent design charts for atmospheric water harvesting (Section 8.4).
+# Characteristic-curve (Polanyi-Dubinin) model:
+#   A = R T ln(p0(T)/p)            adsorption potential
+#   A* = -R T_ref ln(alpha)          step potential, T_ref = 298.15 K (database isotherms near 25 C)
+#   night loading  : -R T_n ln(RH_n) <= A*(alpha + d)
+#   day unloading  : R T_d ln(p0(T_d)/p0(T_c)) >= A*(alpha_lo),  alpha_lo = max(alpha - d, alpha/2)
+#   (vapour over the bed is held at p0(T_c) by the condenser; Kim et al., Nat. Commun. 2018)
+#   Qst at the step ~ dHvap + A*  (Dubinin; thermal expansion of the adsorbate neglected)
+# p0(T): Wagner & Pruss, J. Phys. Chem. Ref. Data 31 (2002) 387.
+# Sorbents: Table S7 (301 measured, Oppenheim & Dinca database).
 import os,sys; HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0,HERE)
 from nf import *
 import pandas as pd
@@ -46,7 +46,7 @@ LEG=dict(frameon=False,fontsize=6.5,handlelength=1.6,handletextpad=0.5,borderaxe
 R1,R2=0,58          # row title positions (mm)
 AB1,AB2=45,102      # common axes bottoms of rows 1 and 2
 
-# ================= a: schematic =================
+# a: schematic
 title2(c,0,R1,'a','One curve sets both halves of the cycle')
 box(c,0,6.5,88,47)
 imgA(c,'renders/mof801_dry_tr.png',2,9,21,15)
@@ -66,7 +66,7 @@ ca.set_xlim(0,14); ca.set_ylim(0,0.48); ca.set_xticks([0,5,10]); ca.set_yticks([
 ca.set_xlabel(M('A (kJ mol^{−1})'),labelpad=1); ca.set_ylabel(M('q (g g^{−1})'),labelpad=1)
 sd(NAME,'a characteristic curve',pd.DataFrame(dict(A_kJmol=Ag,q_schematic_gg=q)).iloc[::8].assign(note='schematic MOF-801-like step at alpha = 0.14'))
 
-# ================= b: minimum regeneration temperature =================
+# b: minimum regeneration temperature
 title2(c,95,R1,'b','Step position fixes the regeneration heat')
 BT=13; b=ax(f,106,BT,74,AB1-8.5-BT)
 al=np.linspace(0.02,0.9,300); rows=[]
@@ -101,7 +101,7 @@ h.set_xlabel(M('Step position, α (P/P_{0})'),labelpad=1)
 sd(NAME,'b Td_min vs alpha',pd.DataFrame(rows))
 sd(NAME,'b alpha of 301 sorbents',S[['material','alpha','qmax','metal','ref']])
 
-# ================= c: viable-sorbent map =================
+# c: viable-sorbent map
 title2(c,0,R2,'c','What a site and a heat source can deliver')
 Tn,Tc=293.15,303.15
 rh=np.arange(0.10,0.801,0.01); tds=np.arange(40,120.1,1.0)
@@ -131,7 +131,7 @@ cbar.outline.set_linewidth(0.4); cb.tick_params(labelsize=6.5,length=1.5,width=0
 c.text(67.5,67.6,M('q_{max} (g g^{−1})'),fontsize=6.5,va='center',ha='left')
 sd(NAME,'c viable map (every 5th node)',pd.DataFrame(mrows))
 
-# ================= d: three climates =================
+# d: three climates
 title2(c,95,R2,'d','The sorbents that pass, by climate')
 sc=[('1  Arid, RH_{n} 30%',0.30,293.15,303.15),('2  Semi-arid, RH_{n} 45%',0.45,293.15,303.15),('3  Humid, RH_{n} 70%',0.70,298.15,305.15)]
 NROW=3*5+0.8; d=ax(f,127,66,53,AB2-66); d.patch.set_visible(False)

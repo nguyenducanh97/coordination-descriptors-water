@@ -14,7 +14,7 @@ P['grp']=P.area.map(GRP); A['grp']=A.area.map(GRP)
 N=len(P)
 
 CR=pd.read_excel('../data/Data_file_2_descriptors_sorbents_credit.xlsx',sheet_name='S8_credit'); p=P[P.type_code=='P'].copy(); Np=len(p)
-# ---------- FS5 milestones ----------
+# FS5 milestones
 L_=CR[~CR.study.str.contains('A-Lab')]; nb=sum(str(v) not in ('nan','Not reported','Random start only') for v in L_['LLM-free baseline or ablation'])
 ms=[('Grouped or external test',p.strictest_split.isin(['grouped','external']).sum(),Np,50),('Coordination descriptor used',(p.feature_type=='coord').sum(),Np,50),('Prospective material test',(p.prospective_test=='material').sum(),Np,30),
     ('Code and data linked',(p.code_or_data_link=='yes').sum(),Np,90),('Baseline or ablation (agents)',nb,len(L_),100)]

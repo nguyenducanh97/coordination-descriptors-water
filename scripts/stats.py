@@ -1,4 +1,4 @@
-"""Every count and interval reported in the paper, written to stats.json."""
+# All counts and intervals quoted in the paper. Writes stats.json.
 import pandas as pd, sys, os, json
 sys.path.insert(0, os.path.abspath("."))
 from load_audit import load_audit, CODED

@@ -1,12 +1,12 @@
-"""New figure: speciation features that coagulation and capture models can compute from pH and dose (Section 9.3/9.4).
-Hydrolysis constants: Brown & Ekberg, Hydrolysis of Metal Ions (Wiley, 2016), I = 0, 25 C
-  (tabulated with uncertainties by COST Action NECTAR WG1, cost-nectar.eu/docs/wg1_pt/Al.pdf and FeIII.pdf, read 12 Dec 2026).
-  Al: (1,1) -4.98, (1,2) -10.63, (1,3) -15.66, (1,4) -22.91, (2,2) -7.62, (3,4) -14.06, (13,32) -100.03; gibbsite log*Ks 7.75
-  Fe: (1,1) -2.20, (1,2) -5.71, (1,3) -12.26, (1,4) -21.60, (2,2) -2.91; Fe(OH)3(s) (ferrihydrite) log*Ks 3.50
-  log*beta_pq for p M3+ + q H2O = Mp(OH)q(3p-q)+ + q H+.  pH fixed (set by alkalinity), no sulfate/chloride/NOM complexation, I = 0.
-Amorphous Al(OH)3, log*Ks 10.8: Stumm & Morgan, Aquatic Chemistry, 3rd ed. (Wiley, 1996). Al13 is left out of the coagulation
-  equilibrium (b-d) because it forms under kinetic control during partial neutralisation; panel e treats it at fixed basicity without a solid.
-Acid pKa (NIST SRD 46, I = 0, 25 C): H3PO4 2.15, 7.20, 12.35; H3AsO4 2.24, 6.96, 11.50; H3AsO3 9.23; HF 3.17."""
+# Speciation features that coagulation and capture models can compute from pH and dose (Section 9.3/9.4).
+# Hydrolysis constants: Brown & Ekberg, Hydrolysis of Metal Ions (Wiley, 2016), I = 0, 25 C
+#   (tabulated with uncertainties by COST Action NECTAR WG1, cost-nectar.eu/docs/wg1_pt/Al.pdf and FeIII.pdf, read 12 Dec 2026).
+#   Al: (1,1) -4.98, (1,2) -10.63, (1,3) -15.66, (1,4) -22.91, (2,2) -7.62, (3,4) -14.06, (13,32) -100.03; gibbsite log*Ks 7.75
+#   Fe: (1,1) -2.20, (1,2) -5.71, (1,3) -12.26, (1,4) -21.60, (2,2) -2.91; Fe(OH)3(s) (ferrihydrite) log*Ks 3.50
+#   log*beta_pq for p M3+ + q H2O = Mp(OH)q(3p-q)+ + q H+.  pH fixed (set by alkalinity), no sulfate/chloride/NOM complexation, I = 0.
+# Amorphous Al(OH)3, log*Ks 10.8: Stumm & Morgan, Aquatic Chemistry, 3rd ed. (Wiley, 1996). Al13 is left out of the coagulation
+#   equilibrium (b-d) because it forms under kinetic control during partial neutralisation; panel e treats it at fixed basicity without a solid.
+# Acid pKa (NIST SRD 46, I = 0, 25 C): H3PO4 2.15, 7.20, 12.35; H3AsO4 2.24, 6.96, 11.50; H3AsO3 9.23; HF 3.17.
 import os,sys; HERE=os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0,HERE)
 from nf import *
 import pandas as pd
@@ -52,7 +52,7 @@ LEG=dict(frameon=False,fontsize=6.5,handlelength=1.6,handletextpad=0.5,borderaxe
 R1,R2=0,58; AB1,AB2=40,102
 def xl(s): return s.replace('−','-')
 
-# ================ a: schematic ================
+# a: schematic
 title2(c,0,R1,'a','Hydrolysis turns dose and pH into species')
 box(c,0,6.5,88,47)
 SP='structures_spec/'
@@ -71,7 +71,7 @@ for n in range(5):
     xn=XA0+(XA1-XA0)*n/4; c.plot([xn,xn],[YA,YA+0.9],color=DK2,lw=0.6); c.text(xn,YA+1.3,str(n),fontsize=6.5,ha='center',va='top')
 c.text((XA0+XA1)/2,YA+4.3,M('OH per Al, n_{OH}'),fontsize=7,ha='center',va='top')
 
-# ================ b, c: speciation ================
+# b, c: speciation
 def spec_panel(sys_,x,axl,letter,ttl,cols,lab_pos,ylab=True):
     title2(c,x,R1,letter,ttl)
     a=ax(f,axl,9,33,AB1-9)
@@ -100,7 +100,7 @@ sd(NAME,'b Al speciation 0.1 mM',db); sd(NAME,'c Fe speciation 0.1 mM',dc)
 c.legend([Line2D([],[],color='k',lw=1.0,ls=(0,(3,1.2))),Line2D([],[],color='k',lw=0.7,ls=(0,(1,1)))],
          ['precipitated, amorphous solid','precipitated, gibbsite'],loc='center',bbox_to_anchor=(141.5,51.0),bbox_transform=c.transData,ncol=2,columnspacing=1.5,**dict(LEG,borderaxespad=0))
 
-# ================ d: features vs pH ================
+# d: features vs pH
 title2(c,0,R2,'d','Three features from one calculation')
 hS=(AB2-66-3.6)/3; d1=ax(f,10,66,44,hS); d2=ax(f,10,66+hS+1.8,44,hS); d3=ax(f,10,66+2*hS+3.6,44,hS); rows=[]
 SYS=[(AL,ALC,'-','Al, amorphous'),(ALG,ALC,(0,(2,1.2)),'Al, gibbsite'),(FE,FEC,'-',M('Fe(OH)_{3}(s)'))]
@@ -118,7 +118,7 @@ hh,ll=d1.get_legend_handles_labels(); c.legend(hh,ll,loc='center left',bbox_to_a
 for a_ in (d1,d2,d3): a_.yaxis.set_label_coords(-0.115,0.5)
 sd(NAME,'d features vs pH 0.1 mM',pd.DataFrame(rows))
 
-# ================ e: dose-pH map ================
+# e: dose-pH map
 title2(c,62,R2,'e','Dose and pH place a jar test')
 e=ax(f,73,66,34,AB2-66)
 pe=np.arange(4.0,9.001,0.05); ld=np.arange(-1.0,1.501,0.05)   # log10 dose, mg Al/L
@@ -146,7 +146,7 @@ cbar=mpl.colorbar.ColorbarBase(cb,cmap=cmap,norm=mpl.colors.Normalize(0,1),ticks
 c.text(108.5,67.6,M('f_{ppt}'),fontsize=6.5,va='center',ha='left')
 sd(NAME,'e dose-pH map (amorphous)',pd.DataFrame(erows))
 
-# ================ f: target speciation ================
+# f: target speciation
 title2(c,124,R2,'f','Target charge sets the pairing')
 g=ax(f,136,66,44,AB2-66); rows=[]
 acids=[('phosphate',[2.15,7.20,12.35],'#009E73'),('arsenate',[2.24,6.96,11.50],'#CC79A7'),('arsenite',[9.23],'#56B4E9'),('fluoride',[3.17],'#7F7F7F')]

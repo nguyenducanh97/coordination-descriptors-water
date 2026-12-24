@@ -4,7 +4,7 @@ import pandas as pd
 W,H=183,111
 f=fig(W,H); c=canvas(f); NAME='Figure 3'
 HAL='#56B4E9'
-# ======== row 1 ========
+# row 1
 title(c,0,0,'a','First water binds at μ-OH groups and ring heteroatoms')
 box(c,0,6,120,46)
 img(c,FR+'s_al_cau10_c.png',3,8.5,w=33,card=True)
@@ -41,7 +41,7 @@ for x0,col,yl,lim,tk in [(133.5,'uptake_onset_p_p0','Uptake onset (p/p$_0$)',(0,
     a_.scatter([0],[v[0]],s=22,color=CB,zorder=3); a_.scatter([1],[v[1]],s=22,color=CM,zorder=3)
     for x,y in zip([0,1],v): a_.text(x+0.12,y+(lim[1]-lim[0])*0.045,'%.2f'%y,ha='center',fontsize=6.5)
     a_.set_xlim(-0.45,1.45); a_.set_ylim(*lim); a_.set_yticks(tk); a_.set_xticks([0,1]); a_.set_xticklabels(['CAU-10','MIL-160']); a_.set_ylabel(yl)
-# ======== row 2 ========
+# row 2
 title(c,0,56,'c','Pore size decides reversibility')
 box(c,0,62,62,49)
 xs=np.linspace(0,1,200)

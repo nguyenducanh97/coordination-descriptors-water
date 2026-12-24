@@ -2,7 +2,7 @@ from nf import *
 import pandas as pd
 W,H=183,113
 f=fig(W,H); c=canvas(f); NAME='Figure 13'
-# ======== row 1 ========
+# row 1
 title(c,0,0,'a','A fair test holds out what a new material changes')
 box(c,0,6,111,46)
 cols=['#56B4E9','#E69F00','#009E73','#CC79A7','#0072B2']; rng=np.random.default_rng(3)
@@ -39,7 +39,7 @@ b.axhline(0,color='#999999',lw=0.5,ls=(0,(2,2))); b.set_ylabel('Reported test R$
 for (lab,r0,r1,kind,sh),yy in zip(pairs,[-0.53,-0.221,0.84,1.02]): b.text(1.1,yy,sh,fontsize=6.5,va='center',clip_on=False)
 c.text(115,48.3,'Orange: whole source studies held out; blue: one material\nheld out within a dataset. Transfer to an external sorption\nset gave R$^2$ = −7.2 (off scale).',fontsize=6.5,va='top')
 sd(NAME,'b paired R2',pd.DataFrame([dict(system=p[0],random_or_in_sample=p[1],held_out=p[2],held_out_unit=p[3]) for p in pairs]+[dict(system='Five sorption datasets (re-analysis), transfer to external dataset',random_or_in_sample=None,held_out=-7.2,held_out_unit='external dataset')]))
-# ======== row 2 ========
+# row 2
 title(c,0,59,'c','Descriptors pay off per framework, not per ion')
 rows=[('random','trees',0.748,(-0.004,-0.009,0.002),(0.037,0.017,0.055)),
       ('random','linear',0.691,(-0.003,-0.008,0.003),(0.009,-0.009,0.027)),

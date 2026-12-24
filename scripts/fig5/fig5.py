@@ -1,4 +1,4 @@
-"""Main-text Fig. 5: practices, inputs and metals of the 502 predictive studies. Panels b-d from Data file 1; panel a = areas x practices."""
+# Main-text Fig. 5: practices, inputs and metals of the 502 predictive studies. Panels b-d from Data file 1; panel a = areas x practices.
 import sys;sys.path.insert(0,'..')
 from load_audit import load_audit
 D=load_audit('../data/Data_file_1_evidence_audit.xlsx');P=D[D.type_code=='P'].copy()
@@ -22,7 +22,7 @@ fig=plt.figure(figsize=(W/72,HB/72));c=fig.add_axes([0,0,1,1]);c.set_xlim(0,W);c
 def ttl(x,l,t): c.text(x,0,l,fontsize=9,fontweight='bold',va='top');c.text(x+12,1.2,t,fontsize=7.5,fontweight='bold',va='top')
 tx=lambda x,y,s,**k:c.text(x,y,s,**{**dict(va='center',fontsize=6),**k})
 SRC={}
-# b ---- inputs by area
+# b inputs by area
 ttl(0,'b','What each model was given')
 ar=[a for a in P.area.value_counts().index if (P.area==a).sum()>=5]
 order=['Coagulation','Organics, PFAS','Oxyanions','Heavy metals','AOP / Fenton','Water harvesting','Nitrate reduction','Membranes, CDI','Resource recovery','Uranium','Other sorbates'];assert set(order)==set(ar)
@@ -45,7 +45,7 @@ ax_y=yy[-1]+8
 for p in(0,50,100): c.plot([x0+w*p/100]*2,[ax_y-2.5,ax_y],color=NV,lw=.4);tx(x0+w*p/100,ax_y+5,str(p),ha='center',fontsize=5.5)
 tx(x0+w/2,ax_y+13,'Share of studies in the area (%)',ha='center')
 SRC['b inputs by area']=pd.DataFrame(rows,columns=['application area','predictive studies','input type','studies','% of area'])
-# c ---- the 38 descriptor studies
+# c the 38 descriptor studies
 X0=194;ttl(X0,'c','Few descriptor studies pass every test')
 d=P[P.feature_type=='coord'].copy()
 d['L']=np.where(d.label_source=='sim','Computed','Measured');d['T']=d.strictest_split.map(lambda s:'Held out' if s in('grouped','external') else 'Random' if s=='random' else 'Not stated')
@@ -83,7 +83,7 @@ for (k,v),(y,n) in pos.items():
 yb=ax_y+5;c.add_patch(Rectangle((X0,yb-2.6),5.2,5.2,fc=T));tx(X0+8,yb,'measured labels, held-out test and')
 tx(X0+8,yb+8,'material made: 3 studies')
 SRC['c descriptor studies']=g.rename(columns={'L':'labels','T':'strictest test','O':'prospective test','n':'studies'})
-# d ---- metals
+# d metals
 X1=366;ttl(X1,'d','Metals named, rarely described')
 n=Counter();k=Counter()
 for _,r in N.iterrows():
@@ -105,7 +105,7 @@ for p in(0,20,40,60): c.plot([xb+p*sc]*2,[ax_y-2.5,ax_y],color=NV,lw=.4);tx(xb+p
 tx(xb+50,ax_y+13,'Predictive studies',ha='center')
 SRC['d metals named']=pd.DataFrame([(e,n[e],k[e]) for e in n],columns=['metal','studies naming the metal at the site','of these, with a coordination descriptor']).sort_values('studies naming the metal at the site',ascending=False)
 fig.savefig('low.pdf',transparent=True);plt.close(fig)
-# a ---- heatmap
+# a heatmap
 from matplotlib.colors import LinearSegmentedColormap as LC
 fa=plt.figure(figsize=(W/72,(TOP+H0)/72));c=fa.add_axes([0,0,1,1]);c.set_xlim(0,W);c.set_ylim(TOP+H0,0);c.axis('off')
 ttl(0,'a','Practices differ by application area')

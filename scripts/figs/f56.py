@@ -1,7 +1,7 @@
 exec(open('common.py').read())
 import pandas as pd
 CR=pd.read_excel('../data/Data_file_2_descriptors_sorbents_credit.xlsx',sheet_name='S8_credit')
-# ---- Fig 5b (papers read vs records) ----
+# Fig 5b (papers read vs records)
 f=fig(88,46); a=ax(f,25,6,58,32)
 studies=['Nandy 2021','WS24 2024','ChatGPT asst. 2023','L2M3 2025','Jiang 2026','LitMOF 2026']
 papers=[4000,np.nan,228,39476,3030,36000]; recs=[5000,911,26257,20000,3276,120000]
@@ -13,7 +13,7 @@ a.text(115,y[1]+0.19,'n.r.',va='center',fontsize=6,color='#666666')
 a.legend(loc='lower left',bbox_to_anchor=(0,1.0),ncol=2,fontsize=6.5,handlelength=0.9,borderaxespad=0.1,columnspacing=1)
 sd(pd.DataFrame({'study':studies,'papers read':papers,'records obtained':recs}),'extraction scale')
 save(f,'F5b')
-# ---- Fig 6 b-d ----
+# Fig 6 b-d
 cols=['Target set by','Literature and planning','Next experiment or design chosen by','Execution','Interpretation']
 def cat(v):
     v=str(v)

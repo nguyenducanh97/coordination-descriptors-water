@@ -1,4 +1,4 @@
-"""Shared style for the new figures (matches deposit figs/common.py: Liberation Sans or Arial, 6.5-8 pt)."""
+# Shared style for the new figures (matches deposit figs/common.py: Liberation Sans or Arial, 6.5-8 pt).
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, numpy as np, os, json
 from matplotlib.patches import FancyBboxPatch, Rectangle, Circle, Polygon, FancyArrowPatch

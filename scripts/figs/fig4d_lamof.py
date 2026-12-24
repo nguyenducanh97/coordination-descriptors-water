@@ -1,7 +1,7 @@
-"""Fig. 4d (saved as F5d_lamof; the scripts use the pre-renumbering prefix F5 for Fig. 4): what the fine-tuned GPT-3.5 linker loop produced (Zheng et al., JACS 2023, ref. [146]).
-Isotherm step (% RH) and water uptake at 25 C for LAMOF-1 to -10 (Table 1 of [146]); colour = five-membered ring of the
-linker, marker = Al-rod SBU (Figure 1 of [146]); two-linker (MTV) frameworks are open and joined to their parents.
-Right: 2D skeletal formulae of the linker cores. Data: ../data/lamof_zheng2023.csv"""
+# Fig. 4d (saved as F5d_lamof; the scripts use the pre-renumbering prefix F5 for Fig. 4): what the fine-tuned GPT-3.5 linker loop produced (Zheng et al., JACS 2023, ref. [146]).
+# Isotherm step (% RH) and water uptake at 25 C for LAMOF-1 to -10 (Table 1 of [146]); colour = five-membered ring of the
+# linker, marker = Al-rod SBU (Figure 1 of [146]); two-linker (MTV) frameworks are open and joined to their parents.
+# Right: 2D skeletal formulae of the linker cores. Data: ../data/lamof_zheng2023.csv
 exec(open('common.py').read())
 import pandas as pd
 d=pd.read_csv('../data/lamof_zheng2023.csv')
@@ -26,7 +26,7 @@ for r in d.itertuples():
 a.set_xlim(5,57); a.set_ylim(0.39,0.68)
 a.set_xticks([10,20,30,40,50]); a.set_yticks([0.40,0.45,0.50,0.55,0.60,0.65])
 a.set_xlabel('Isotherm step (% RH)'); a.set_ylabel('Water uptake (g g$^{-1}$)')
-# ---------- linker key: 2D skeletal cores ----------
+# linker key: 2D skeletal cores
 k=ax(f,57.5,0,32.5,43); k.set_xlim(0,32.5); k.set_ylim(0,43); k.axis('off'); k.set_aspect('equal')
 R=1.9
 def ring(cx,cy,het,subs,col,rot=0):

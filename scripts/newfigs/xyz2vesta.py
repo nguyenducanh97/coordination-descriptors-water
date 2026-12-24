@@ -1,4 +1,4 @@
-"""Write a VESTA scene (P1 box) from an XYZ fragment, using template.vesta for all display sections."""
+# Write a VESTA scene (P1 box) from an XYZ fragment, using template.vesta for all display sections.
 import sys, numpy as np, re
 from ase.io import read
 COL={'H':(242,242,242),'C':(90,90,90),'N':(48,80,180),'O':(215,48,31),'Al':(242,177,52),'Zr':(43,123,186),'Zn':(53,151,143),'Ni':(80,190,90),'Cu':(224,130,20)}

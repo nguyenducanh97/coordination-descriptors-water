@@ -1,3 +1,0 @@
-@ feature_folders/UiO-66/zeo++/UiO-66_pov.txt Unitcell_volume: 2233.64   Density: 1.23711   POAV_A^3: 1060.53 POAV_Volume_fraction: 0.4748 POAV_cm^3/g: 0.383799 PONAV_A^3: 0 PONAV_Volume_fraction: 0 PONAV_cm^3/g: 0
-PROBE_OCCUPIABLE_VOL_CALC: filename| density(g/cm3)| probe rad| N points| probe ctr A fract| probe ctr NA fract| A fract| NA fract| narrow fract |ovlp fract.
-PROBE_OCCUPIABLE___RESULT: feature_folders/UiO-66/zeo++/UiO-66_pov.txt	1.23711	1.4	10000	0.1528	0	0.4748	0	0.1268	0.3984

@@ -25,7 +25,7 @@ def save(f,name):
     f.savefig(f'{OUT}/{name}.pdf'); f.savefig(f'{PRE}/{name}.png',dpi=300,transparent=False,facecolor='white'); plt.close(f)
 def wilson(k,n,z=1.96):
     p=k/n; d=1+z*z/n; c=(p+z*z/(2*n))/d; h=z*np.sqrt(p*(1-p)/n+z*z/(4*n*n))/d; return c-h,c+h
-# ---------- source data: the values behind every chart panel are written next to the artwork ----------
+# source data: the values behind every chart panel are written next to the artwork
 import json as _json, pandas as _pd, matplotlib.colors as _mc
 from matplotlib.container import BarContainer as _BC
 from matplotlib.collections import PathCollection as _PC

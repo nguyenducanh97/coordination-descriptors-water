@@ -1,4 +1,4 @@
-"""Fig. 2b-d (metal-node descriptors, Data file 2 sheet Table3_metal_nodes) and Fig. 6b-e and Fig. S5 (compiled sorbents, sheet S7_sorbents)."""
+# Fig. 2b-d (metal-node descriptors, Data file 2 sheet Table3_metal_nodes) and Fig. 6b-e and Fig. S5 (compiled sorbents, sheet S7_sorbents).
 exec(open('common.py').read()); exec(open('data.py').read()); exec(open('viol.py').read())
 from scipy.stats import kruskal
 def _clean_lab(s): return s.replace('$_','').replace('$','').replace('{','').replace('}','')
@@ -7,7 +7,7 @@ S3=S5n; S5=S7   # sheet names in Data file 2
 S=S3[S3.Z2_over_r.notna()].copy()
 lab={'Zr4+':'Zr^{4+}','Hf4+':'Hf^{4+}','Ti4+':'Ti^{4+}','Ce4+':'Ce^{4+}','Al3+':'Al^{3+}','Cr3+':'Cr^{3+}','Fe3+':'Fe^{3+}','Bi3+':'Bi^{3+}','La3+':'La^{3+}','Fe2+':'Fe^{2+}','Co2+':'Co^{2+}','Ni2+':'Ni^{2+}','Cu2+':'Cu^{2+}','Zn2+':'Zn^{2+}','Mg2+':'Mg^{2+}'}
 def L(i): s=lab[i]; return '$\\mathregular{'+s.replace('^{','^{').replace('+','+')+'}$'
-# --- 3b log K11 ---
+# 3b log K11
 f=fig(58,50); a=ax(f,11,3,44,37)
 s=S[S.logK11.notna()]
 a.axhline(-7,color='#888888',ls=(0,(3,2)),lw=0.6); a.text(29.5,-6.6,'pH 7',fontsize=6,ha='right',va='bottom',color='#555555')
@@ -23,7 +23,7 @@ for _,r in s.iterrows():
 a.set_xlim(-1,30); a.set_ylim(-13,2); a.set_xlabel('Z$^2$/r (Å$^{-1}$)'); a.set_ylabel('log $^*$K$_{11}$'); a.set_yticks([-12,-8,-4,0])
 sd(s[['ion','Z','Z2_over_r','logK11']],'metal ions')
 save(f,'F3b')
-# --- 3c kex ---
+# 3c kex
 f=fig(58,50); a=ax(f,11,3,44,37)
 s=S[S['kex_s-1'].notna()]
 for _,r in s.iterrows(): a.scatter(r.Z2_over_r,np.log10(r['kex_s-1']),s=18,color=ZC[int(r.Z)],lw=0,zorder=3)
@@ -37,7 +37,7 @@ a.annotate('inert d$^3$',(14.6,-5.6),(15.6,-2.6),fontsize=6,arrowprops=dict(arro
 a.set_xlim(3,20); a.set_ylim(-7,11); a.set_xlabel('Z$^2$/r (Å$^{-1}$)'); a.set_ylabel('log k$_{ex}$ (s$^{-1}$)')
 sd(s[['ion','Z','Z2_over_r','kex_s-1']].assign(log10_kex=lambda x:np.log10(x['kex_s-1'])),'metal ions')
 save(f,'F3c')
-# --- 3d donor class within metals (WS24; Data file 2 sheet S16_within_metal_donor) ---
+# 3d donor class within metals (WS24; Data file 2 sheet S16_within_metal_donor)
 W=pd.read_excel('../data/Data_file_2_descriptors_sorbents_credit.xlsx',sheet_name='S16_within_metal_donor')
 W=W[W.donor_class.isin(['carboxylate','azolate','other N-donor','mixed'])].copy(); W['n']=W.n.astype(int); W['stable_share']=W.stable_share.astype(float)
 ION={k:'$\\mathregular{%s^{%s}}$'%(k,'+' if k=='Ag' else '2+') for k in ['Ag','Cd','Co','Cu','Mn','Ni','Zn']}

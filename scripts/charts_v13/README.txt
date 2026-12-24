@@ -1,3 +1,4 @@
+Figure numbers in this file are those in use when the scripts were written; the main README gives the numbers of the submitted manuscript.
 Figures 9 and 12 and the linker key of Fig. 6e (added 12 Dec 2026).
 figAWH.py    Fig. 9: design charts for sorbent water harvesting from the characteristic curve (A* = -R T_ref ln alpha; night loading,
              day unloading against the condenser, Qst ~ dHvap + A*), applied to the 301 sorbents of Data file 2, sheet S7_sorbents.

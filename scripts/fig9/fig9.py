@@ -16,7 +16,7 @@ SPC={'random':'#56B4E9','not stated':'#A6A6A6','temporal':'#E69F00','grouped':'#
 f=fig(183,218)
 def title(x,y,L,t):
     f.text(x/183,1-y/218,L,fontsize=8,fontweight='bold',va='top'); f.text((x+3.6)/183,1-y/218,t,fontsize=7,fontweight='bold',va='top')
-# ================= a =================
+# a
 title(0,1,'a',f'The chemistry a coagulant brings to water, and what the {NC} models were given')
 HA=104
 bg=ax(f,0,6,183,HA); bg.axis('off'); bg.set_xlim(0,183); bg.set_ylim(HA,0)
@@ -60,7 +60,7 @@ bg.add_patch(FancyBboxPatch((125,62),55,24,boxstyle='round,pad=0,rounding_size=1
 bg.text(127,64.3,'Coordination quantities offered',fontsize=5.9,fontweight='bold',va='top',color='#D55E00')
 for i,t in enumerate([f'hydrolysis constants, speciation: 0 of {NC}',f'Al$_{{13}}$ fraction or basicity: 0 of {NC}',f'hydrolysis species named in text: {NSITE} of {NC}']):
     bg.text(127,69.6+i*5.0,t,fontsize=5.6,va='top')
-# ================= b funnel =================
+# b funnel
 title(0,114,'b','From coagulant to coordination chemistry')
 a=ax(f,24,122,32,36)
 lab=['Coagulation\nstudies','Coagulant metal\nidentified','Hydrolysis species\nnamed','Coordination\ndescriptor used']; v=[NC,NMET,NSITE,0]
@@ -69,7 +69,7 @@ sd(pd.DataFrame({'stage':[l_.replace(chr(10),' ') for l_ in lab],'studies':v}),'
 for i,(l,x) in enumerate(zip(lab,v)):
     yy=3-i; a.barh(yy,max(x,0.0),height=0.62,color=cols[i],lw=0); a.text(x+4,yy,str(x),va='center',fontsize=6.5,fontweight='bold')
 a.set_yticks([3,2,1,0]); a.set_yticklabels(lab,fontsize=5.9,linespacing=0.95); a.set_xlim(0,230); a.set_xlabel('Studies'); a.tick_params(axis='y',length=0); a.spines['left'].set_visible(False)
-# ================= c setting x split =================
+# c setting x split
 title(62,114,'c','Setting and strictest test')
 a=ax(f,80,122,40,36)
 setn=[('Plant','Plant\noperation'),('Jar','Jar tests,\nlaboratory'),('EC','Electro-\ncoagulation')]
@@ -88,7 +88,7 @@ sd(pd.DataFrame([{'setting':s1.replace('-'+chr(10),'').replace(chr(10),' '),**{n
 la=ax(f,62,163,60,5); la.axis('off'); la.set_xlim(0,58); la.set_ylim(0,1)
 for i,(s,nm) in enumerate(order):
     x0=[0,15,29,42][i]; la.add_patch(Rectangle((x0,0.3),2.2,0.45,fc=SPC[s],lw=0)); la.text(x0+3,0.52,nm,fontsize=5.6,va='center')
-# ================= d practice comparison =================
+# d practice comparison
 title(124,114,'d','Coagulation against other treatment models')
 a=ax(f,151,122,30,36)
 pr=[('Random split only',lambda S:S.strictest_split=='random'),('Split not stated',lambda S:S.strictest_split=='not stated'),('Temporal hold-out',lambda S:S.strictest_split=='temporal'),
@@ -108,7 +108,7 @@ sd(pd.DataFrame([{'measure':nm,'group':g_,'count':int(fn(S_).sum()),'total':len(
 la=ax(f,128,163,55,5); la.axis('off'); la.set_xlim(0,55); la.set_ylim(0,1)
 la.scatter([2],[0.52],s=13,color='#D55E00',marker='o',lw=0); la.text(4,0.52,f'coagulation ({len(C)})',fontsize=5.6,va='center')
 la.scatter([27],[0.52],s=13,color='#2C5F9E',marker='D',lw=0); la.text(29,0.52,f'other treatment ({len(O)})',fontsize=5.6,va='center')
-# ================= e R2 by setting =================
+# e R2 by setting
 title(0,168,'e','Reported accuracy is high in every setting')
 a=ax(f,12,175,80,36)
 rng=np.random.default_rng(3)
@@ -123,7 +123,7 @@ a.set_ylabel('Best reported test R$^2$'); a.set_yticks([0.5,0.6,0.7,0.8,0.9,1.0]
 sd(C.dropna(subset=['best_test_R2'])[['corpus_id','setting','strictest_split','best_test_R2']].assign(R2_plotted=lambda x:x.best_test_R2.clip(lower=0.5)),'e')
 r=C[C.corpus_id==545].iloc[0]
 a.annotate('leave-one-month-out\nR$^2$ = −0.39 (drawn at 0.5)',xy=(0,0.5),xytext=(0.35,0.58),fontsize=5.6,arrowprops=dict(arrowstyle='-',lw=0.4,color='#666666'),linespacing=0.95)
-# ================= f per year =================
+# f per year
 title(100,168,'f','Coagulation studies per year')
 a=ax(f,108,175,72,36)
 yrs=list(range(2019,2027)); bot=np.zeros(len(yrs))

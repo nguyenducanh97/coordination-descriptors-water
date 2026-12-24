@@ -1,5 +1,5 @@
-"""Trim each *_p.png (and the CAU-10 chain) and make the white background transparent by flood fill from the border,
-so that white H atoms inside the structure stay opaque. Writes *_pa.png."""
+# Trim each *_p.png (and the CAU-10 chain) and make the white background transparent by flood fill from the border,
+# so that white H atoms inside the structure stay opaque. Writes *_pa.png.
 from PIL import Image, ImageChops, ImageDraw
 import glob, numpy as np
 from scipy import ndimage

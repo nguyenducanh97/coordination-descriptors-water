@@ -12,7 +12,7 @@ GORD=['Coagulation','Sorption','Catalysis','Membranes, plant','Water harvesting'
 GCOL={'Coagulation':'#2C5F9E','Sorption':'#56B4E9','Catalysis':'#D55E00','Membranes, plant':'#999999','Water harvesting':'#74ADD1','LLM and agents':'#6A51A3'}
 P['grp']=P.area.map(GRP); A['grp']=A.area.map(GRP)
 N=len(P)
-# ---------- F1a right part: motif x task dots ----------
+# F1a right part: motif x task dots
 TK=['L','P','G','A']; ORD={'Computed':1,'Measured':2,'Prospective':3}
 keys=['Zr6','AlOH','OMS','SAC','MOH','PBA']; cols={'Zr6':'#E08214','AlOH':'#74ADD1','OMS':'#74ADD1','SAC':'#2C5F9E','MOH':'#2C5F9E','PBA':'#2C5F9E'}
 EVC2={'Computed':'#A6A6A6','Measured':'#56B4E9','Prospective':'#D55E00'}
@@ -40,7 +40,7 @@ for i,k in enumerate(keys):
         a.text(166,yc-1.6,'none audited',ha='center',va='center',fontsize=6,color='black')
 sd(pd.DataFrame([{'motif':k,'audited primary studies':int(P['m_'+k].sum()),**{TYN[t]:int((P[P['m_'+k]].type_code==t).sum()) for t in TK},'highest evidence':(max(P[P['m_'+k]].evidence,key=lambda v:ORD[v]) if P['m_'+k].sum() else 'none audited')} for k in keys]),'motif by study type')
 save(f,'F1a_right'); print('F1a',M1A)
-# ---------- F1b Sankey ----------
+# F1b Sankey
 f=fig(116,63); a=ax(f,0,1,116,61); a.set_xlim(0,1); a.set_ylim(0,1.07); a.axis('off')
 P['site']=np.where(P.site_named,'Site named','No site')
 levels=[('domain',['Materials','Water harvesting','Water treatment'],DOM),('type_code',['P','L','A','G'],TYP),
@@ -80,7 +80,7 @@ for x,t,ha in zip([X[0]+bw,X[1],X[2],1.0],['Domain','Study type','Metal site','H
 sd(pd.DataFrame([{'from level':levels[l][0],'from':labs.get(a_,a_),'to level':levels[l+1][0],'to':labs.get(b_,b_),'primary studies':int(((P[levels[l][0]]==a_)&(P[levels[l+1][0]]==b_)).sum())} for l in range(3) for a_ in levels[l][1] for b_ in levels[l+1][1]]),'flows')
 sd(pd.DataFrame([{'level':c,'node':labs.get(k_,k_),'primary studies':int((P[c]==k_).sum())} for c,ks_,_ in levels for k_ in ks_]),'nodes')
 save(f,'F1b')
-# ---------- F1c ----------
+# F1c
 f=fig(62,63)
 a=ax(f,1,4,26,26); k=int(P.site_named.sum()); n=len(P)
 a.pie([k,n-k],colors=['#2C5F9E','#E3E7ED'],startangle=90,counterclock=False,wedgeprops=dict(width=0.32,lw=0)); a.set_aspect('equal')
@@ -98,7 +98,7 @@ b.set_yticks(y); b.set_yticklabels(['Materials','Water treat.','Water harv.']); 
 b.set_xlim(0,100); b.set_xticks([0,50,100]); b.set_xlabel('Studies naming a site (%)')
 sd(pd.DataFrame([{'measure':'Primary studies naming a metal site','count':k,'total':n},{'measure':'Predictive studies using a coordination descriptor','count':kc,'total':len(pc)}]+[{'measure':'Naming a metal site, '+d,'count':int(P[P.domain==d].site_named.sum()),'total':int((P.domain==d).sum())} for d in dd]).assign(percent=lambda x:(x['count']/x.total*100).round(1)),'shares')
 save(f,'F1c')
-# ---------- F2b audited primary studies per year ----------
+# F2b audited primary studies per year
 years=list(range(2019,2027)); f=fig(86,56); a=ax(f,11,3,72,42); bot=np.zeros(len(years))
 for g in GORD:
     v=np.array([((P.year==yv)&(P.grp==g)).sum() for yv in years]); a.bar(years,v,0.72,bottom=bot,color=GCOL[g],lw=0,label=g); bot+=v
@@ -107,7 +107,7 @@ a.set_xticks(years); a.set_xticklabels(["'"+str(y_)[2:] for y_ in years]); a.set
 a.legend(loc='upper left',fontsize=6.3,handlelength=0.9,labelspacing=0.25,borderaxespad=0.1); a.set_ylim(0,max(bot)*1.12)
 sd(pd.DataFrame({'year':years,**{g:[int(((P.year==yv)&(P.grp==g)).sum()) for yv in years] for g in GORD}}).assign(total=lambda x:x[GORD].sum(axis=1)),'studies per year')
 save(f,'F2b'); print('per year',dict(zip(years,bot)))
-# ---------- F2c studies per area (lollipop) ----------
+# F2c studies per area (lollipop)
 ac=P.area.value_counts(); order=list(ac.index[::-1])
 f=fig(82,56); a=ax(f,26,3,52,42); yy=np.arange(len(order))
 cc=[GCOL[GRP[o]] for o in order]
@@ -117,7 +117,7 @@ a.set_yticks(yy); a.set_yticklabels([o.replace('LLM, coordination','LLM, coordin
 a.set_xscale('log'); a.set_xlim(0.8,400); a.set_xticks([1,10,100]); a.set_xticklabels(['1','10','100']); a.set_xlabel(f'Primary studies (of {N}), log scale'); a.spines['left'].set_visible(False)
 sd(pd.DataFrame({'application area':list(ac.index),'area group':[GRP[o] for o in ac.index],'primary studies':list(ac.values)}),'studies per area')
 save(f,'F2c')
-# ---------- F2d heatmap group x type ----------
+# F2d heatmap group x type
 f=fig(86,58); a=ax(f,24,3,50,38)
 rows=GORD; tt=['P','L','A','G','R']
 M=np.array([[((A.grp==g)&(A.type_code==t)).sum() for t in tt] for g in rows])
@@ -134,7 +134,7 @@ for sp in a.spines.values(): sp.set_visible(False)
 cb=ax(f,77,3,2.2,38); cbar=f.colorbar(im,cax=cb); cbar.outline.set_visible(False); cbar.ax.tick_params(labelsize=6,length=1.5); cbar.set_ticks([0,25,100,200]); cbar.set_label('Records',fontsize=6.5,labelpad=1)
 sd(pd.DataFrame(M,index=rows,columns=[TYN[t] for t in tt]).rename_axis('area group').reset_index(),'records by group and type')
 save(f,'F2d'); print('reviews by grp',M[:,4], 'R total',(A.type_code=='R').sum())
-# ---------- F2e cumulative ----------
+# F2e cumulative
 f=fig(82,58); a=ax(f,12,3,50,38); yrs=np.arange(2019,2027)
 labpos=[]
 for t in ['P','L','A','G','R']:
@@ -149,7 +149,7 @@ a.set_yscale('log'); a.set_ylim(1,1000); a.set_yticks([1,10,100,1000]); a.set_yt
 a.set_xlim(2019,2026); a.set_xticks(yrs); a.set_xticklabels(["'"+str(y_)[2:] for y_ in yrs]); a.set_xlabel('Publication year'); a.set_ylabel('Cumulative audited records (log)')
 sd(pd.DataFrame({'year':yrs,**{TYN[t]:np.cumsum([((A.year==y_)&(A.type_code==t)).sum() for y_ in yrs]) for t in ['P','L','A','G','R']}}),'cumulative records')
 save(f,'F2e')
-# ---------- FS2d feature types (waffle, one square = 4 studies) ----------
+# FS2d feature types (waffle, one square = 4 studies)
 p=P[P.type_code=='P']; ft=['coord','comp','proc','learn']; FTC={'coord':'#009E73','comp':'#0072B2','proc':'#E69F00','learn':'#CC79A7'}
 FTN={'coord':'Coordination descriptors','comp':'Composition or geometry','proc':'Process variables only','learn':'Learned representation'}
 cnt=p.feature_type.value_counts()
@@ -166,7 +166,7 @@ for i,t in enumerate(ft):
 b.text(0,-0.06,'one square = 4 studies',fontsize=5.8,color='black',va='center')
 sd(pd.DataFrame({'feature type':[FTN[t] for t in ft],'predictive studies':[int(cnt.get(t,0)) for t in ft],'squares drawn (one = 4 studies)':[int(round(cnt.get(t,0)/4)) for t in ft]}),'feature types')
 save(f,'FS2d'); print('feat',cnt.to_dict())
-# ---------- FS2e R2 by feature ----------
+# FS2e R2 by feature
 f=fig(86,34); a=ax(f,28,2,54,23)
 for i,t in enumerate(ft):
     v=clip(pd.to_numeric(p[(p.feature_type==t)].best_test_R2,errors='coerce').dropna().values); y=3-i
@@ -175,7 +175,7 @@ a.set_yticks([3,2,1,0]); a.set_yticklabels([f'{nm} ({int(pd.to_numeric(p[p.featu
 a.set_xlim(0.48,1.0); a.set_xlabel('Best reported test R$^2$ (values < 0.5 drawn at 0.5)'); a.set_ylim(-0.6,3.7)
 sd(p[p.feature_type.isin(ft)].assign(best_test_R2=lambda x:pd.to_numeric(x.best_test_R2,errors='coerce')).dropna(subset=['best_test_R2']).assign(feature_type=lambda x:x.feature_type.map(FTN),R2_plotted=lambda x:np.maximum(x.best_test_R2,LOW))[['corpus_id','feature_type','best_test_R2','R2_plotted']],'studies')
 save(f,'FS2e')
-# ---------- F8g / F8h water treatment by area ----------
+# F8g / F8h water treatment by area
 W_=P[(P.domain=='Water treatment')&(~P.area.str.startswith('LLM'))]
 pr=[a_ for a_ in W_.area.value_counts().index]
 srt=sorted(pr,key=lambda k_:(W_.area==k_).sum())
@@ -201,7 +201,7 @@ sm=[(W_.area==k_).sum() for k_ in srt[::-1]]
 b=ax(f,67,3,16,40); b.barh(range(len(srt)),sm,0.6,color='#BFC7D1',lw=0); b.set_ylim(len(srt)-0.5,-0.5); b.set_yticks([]); b.set_xlabel('n'); b.spines['left'].set_visible(False); b.set_xticks([0,200])
 sd(pd.DataFrame(M,index=srt[::-1],columns=ev).rename_axis('application area').reset_index().assign(total=sm),'evidence by area')
 save(f,'F8h')
-# ---------- F4b R2 vs n ----------
+# F4b R2 vs n
 SPC={'random':'#56B4E9','temporal':'#E69F00','grouped':'#009E73','external':'#009E73','not stated':'#999999'}; FMK={'proc':'o','comp':'s','coord':'D','learn':'^'}
 p=P[P.type_code=='P'].copy(); p['R2']=pd.to_numeric(p.best_test_R2,errors='coerce'); p['np_']=pd.to_numeric(p.n_points,errors='coerce')
 q=p[p.R2.notna()&p.np_.notna()].copy(); q['R2c']=clip(q.R2)
@@ -219,7 +219,7 @@ a.legend(handles=h,loc='upper left',ncol=1,fontsize=5.8,handletextpad=0.1,labels
 sd(q[['corpus_id','np_','R2','R2c','strictest_split','feature_type','prospective_test']].rename(columns={'np_':'n_points','R2':'best_test_R2','R2c':'R2_plotted'}),'studies')
 sd(pd.DataFrame([{'Spearman rho':round(rho,3),'p':round(pv,4),'n':len(q)}]),'correlation')
 save(f,'F4b'); print('rho',rho,pv,len(q))
-# ---------- F4c Wilson ----------
+# F4c Wilson
 Np=len(p)
 items=[('Random split only',(p.strictest_split=='random').sum(),'#56B4E9'),('Split not stated',(p.strictest_split=='not stated').sum(),'#999999'),('Grouped or external test',p.strictest_split.isin(['grouped','external']).sum(),'#009E73'),('Coordination site named',int(p.site_named.sum()),'#2C5F9E'),
        ('Coordination descriptor',(p.feature_type=='coord').sum(),'#2C5F9E'),('Experimental labels',(p.label_source=='exp').sum(),'#888888'),('New material made',(p.prospective_test=='material').sum(),'#D55E00'),('Code or data linked',(p.code_or_data_link=='yes').sum(),'#888888')]
@@ -231,7 +231,7 @@ a.axvline(50,color='#BBBBBB',lw=0.5,ls=(0,(2,2)))
 a.set_yticks(range(len(items))[::-1]); a.set_yticklabels([i_[0] for i_ in items]); a.tick_params(axis='y',length=0); a.set_xlim(0,100); a.set_xlabel(f'Share of {Np} predictive studies (%), 95% CI'); a.spines['left'].set_visible(False)
 sd(pd.DataFrame([{'measure':n_,'count':int(k_),'total':Np,'percent':k_/Np*100,'ci95 low':wilson(k_,Np)[0]*100,'ci95 high':wilson(k_,Np)[1]*100} for n_,k_,c in items]).round(2),'shares with 95% CI')
 save(f,'F4c'); print({i_[0]:int(i_[1]) for i_ in items})
-# ---------- F4d by year ----------
+# F4d by year
 p['yg']=p.year.clip(lower=2022)
 f=fig(92,50); a=ax(f,30,3,50,30); gs=[2022,2023,2024,2025,2026]; ns=[(p.yg==g).sum() for g in gs]
 rowsH=[('Random split only',lambda s:(s.strictest_split=='random')),('Split not stated',lambda s:(s.strictest_split=='not stated')),('Grouped or external',lambda s:s.strictest_split.isin(['grouped','external'])),('Site named',lambda s:s.site_named),('Coord. descriptor',lambda s:s.feature_type=='coord'),('New material made',lambda s:s.prospective_test=='material'),('Code or data linked',lambda s:(s.code_or_data_link=='yes'))]
@@ -247,7 +247,7 @@ for sp in a.spines.values(): sp.set_visible(False)
 cb=ax(f,82,3,2,30); cbar=f.colorbar(im,cax=cb); cbar.outline.set_visible(False); cbar.ax.tick_params(labelsize=6,length=1.5); cbar.set_label('% of studies',fontsize=6.3)
 sd(pd.DataFrame(M,index=[r_[0] for r_ in rowsH],columns=[f"{'<=2022' if g==2022 else g} (n = {n_})" for g,n_ in zip(gs,ns)]).round(1).rename_axis('measure, % of studies').reset_index(),'shares by year')
 save(f,'F4d')
-# ---------- F4e R2 by split ----------
+# F4e R2 by split
 f=fig(88,50); a=ax(f,14,3,70,36)
 gr=[('Random',['random'],'#56B4E9'),('Not stated',['not stated'],'#999999'),('Temporal',['temporal'],'#E69F00'),('Grouped or\nexternal',['grouped','external'],'#009E73')]
 for i,(n_,ks,c) in enumerate(gr):
@@ -257,7 +257,7 @@ a.set_xticks(range(4)); a.set_xticklabels([g[0] for g in gr],fontsize=6.3); a.se
 sd(p[p.R2.notna()][['corpus_id','strictest_split','R2']].assign(group=lambda x:x.strictest_split.map({'random':'Random','not stated':'Not stated','temporal':'Temporal','grouped':'Grouped or external','external':'Grouped or external'}),R2_plotted=lambda x:np.maximum(x.R2,LOW)).rename(columns={'R2':'best_test_R2'}),'studies')
 save(f,'F4e')
 for g in gr: print(g[0], np.median(p[p.strictest_split.isin(g[1])].R2.dropna()))
-# ---------- FS2 by area group ----------
+# FS2 by area group
 f=fig(183,56)
 for i,gname in enumerate(['Coagulation','Sorption','Catalysis']):
     a=ax(f,12+i*58,6,46,38); s=q[q.grp==gname]
@@ -270,7 +270,7 @@ h=[Line2D([],[],ls='',marker='o',mfc=SPC[k_],mec='none',ms=4,label=l) for k_,l i
 f.legend(handles=h,loc='lower right',bbox_to_anchor=(0.99,0.0),ncol=4,fontsize=6.5)
 sd(q[q.grp.isin(['Coagulation','Sorption','Catalysis'])][['corpus_id','grp','np_','R2','R2c','strictest_split']].rename(columns={'grp':'area group','np_':'n_points','R2':'best_test_R2','R2c':'R2_plotted'}),'studies')
 save(f,'FS2')
-# ---------- FS3 sensitivity ----------
+# FS3 sensitivity
 subs=[('All',p),('Materials and harvesting',p[p.domain.isin(['Materials','Water harvesting'])]),('Experimental labels',p[p.label_source=='exp']),('No weak venue',p[p.weak_venue=='no']),('Excluding coagulation',p[p.area!='Coagulation']),('2025–26 only',p[p.year>=2025])]
 metrics=[('Random split only',lambda s:s.strictest_split=='random'),('Grouped or external',lambda s:s.strictest_split.isin(['grouped','external'])),('Coord. site named',lambda s:s.site_named),('Coord. descriptor',lambda s:s.feature_type=='coord'),('New material made',lambda s:s.prospective_test=='material'),('Code or data linked',lambda s:s.code_or_data_link=='yes')]
 cols6=['#2C5F9E','#74ADD1','#E69F00','#009E73','#CC79A7','#888888']
@@ -283,7 +283,7 @@ a.set_yticks(range(len(metrics))[::-1]); a.set_yticklabels([m[0] for m in metric
 a.legend(handles=[Rectangle((0,0),1,1,fc=c) for c in cols6],labels=[f'{sn} ({len(s)})' for sn,s in subs],loc='lower right',bbox_to_anchor=(1.0,0.06),fontsize=6.5,handlelength=1.6)
 sd(pd.DataFrame([{'measure':mn,'subset':sn,'count':int(fn(s).sum()),'total':len(s),'percent':fn(s).mean()*100,'ci95 low':wilson(int(fn(s).sum()),len(s))[0]*100,'ci95 high':wilson(int(fn(s).sum()),len(s))[1]*100} for mn,fn in metrics for sn,s in subs]).round(2),'shares by subset')
 save(f,'FS3')
-# ---------- FS5 milestones ----------
+# FS5 milestones
 L_=CR[~CR.study.str.contains('A-Lab')]; nb=sum(str(v) not in ('nan','Not reported','Random start only') for v in L_['LLM-free baseline or ablation'])
 ms=[('Grouped or external test',p.strictest_split.isin(['grouped','external']).sum(),Np,50),('Coordination descriptor used',(p.feature_type=='coord').sum(),Np,50),('Prospective material test',(p.prospective_test=='material').sum(),Np,30),
     ('Code and data linked',(p.code_or_data_link=='yes').sum(),Np,90),('Baseline or ablation (agents)',nb,len(L_),100)]
@@ -294,7 +294,7 @@ for i,(n_,k_,t,tg) in enumerate(ms):
 a.set_yticks(range(len(ms))[::-1]); a.set_yticklabels([m[0] for m in ms]); a.tick_params(axis='y',length=0); a.set_xlim(0,100); a.set_xlabel('Share of studies (%)'); a.set_ylim(-0.5,len(ms)-0.2)
 sd(pd.DataFrame([{'milestone':n_,'count':int(k_),'total':int(t),'percent':round(k_/t*100,1),'target percent':tg} for n_,k_,t,tg in ms]),'milestones')
 save(f,'FS5')
-# ---------- S1 domain bar ----------
+# S1 domain bar
 f=fig(54,6); a=ax(f,0,0,54,6); a.axis('off'); a.set_xlim(0,len(A)); a.set_ylim(0,1); x=0
 for d in ['Materials','Water treatment','Water harvesting']:
     n_=(A.domain==d).sum(); a.add_patch(Rectangle((x,0),n_,1,fc=DOM[d],lw=0)); x+=n_

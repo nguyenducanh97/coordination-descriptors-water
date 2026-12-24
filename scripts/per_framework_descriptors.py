@@ -1,25 +1,23 @@
-"""Per-framework coordination descriptors from WS24 crystal structures (Table S16; Section 10.1).
-
-For every CIF (P1, solvent removed, as distributed with WS24) the script finds the metal atoms and their first
-coordination shells with covalent-radius cut-offs, and returns framework-level versions of the quantities of
-Table 2 that a per-metal constant cannot carry:
-
-  cn_mean            mean number of donor atoms (O, N, S, halide) around a metal
-  frac_donor_N       share of first-shell donors that are N (azolate-type linkers) rather than O
-  frac_donor_carbox  share of first-shell donors that are carboxylate O
-  donor_pKa          mean aqueous pKa of the protonated donor group (representative values of Table S6:
-                     carboxylate 4.0, tetrazolate 4.9, phosphonate 6.5, 1,2,3-triazolate 9.3, phenoxide 9.5,
-                     pyrazolate 14.2, imidazolate 14.5); donors outside these classes are not counted
-  mu_O_per_M         bridging inorganic O (bonded to >= 2 metals, no C, N, P or S neighbour) per metal
-  mu_OH_frac         share of those bridging O that carry H (mu-OH or mu-OH2)
-  term_O_per_M       terminal aqua or hydroxo O (one metal, no C, N, P or S neighbour) per metal
-  node_nuclearity    metals per secondary building unit (metals joined by bridging inorganic atoms, by both
-                     O of one carboxylate, or by adjacent N of one azolate ring); log2 of the mean SBU size
-  node_extended      1 if any SBU is periodic (rod, layer or 3D inorganic connectivity), else 0
-  metal_density      metal atoms per nm^3
-
-Usage: python per_framework_descriptors.py <folder with CIFs> <out.csv>
-"""
+# Coordination descriptors for each WS24 framework (Table S16, Section 10.1).
+#
+# Uses the WS24 CIFs as distributed (P1, no solvent). Metals and first shells are found with covalent-radius
+# cut-offs. These are the main-text Table 1 quantities that a single per-metal constant can't give:
+#
+#   cn_mean            mean donor atoms (O, N, S, halide) per metal
+#   frac_donor_N       fraction of first-shell donors that are N (azolate-type) rather than O
+#   frac_donor_carbox  fraction of first-shell donors that are carboxylate O
+#   donor_pKa          mean aqueous pKa of the protonated donor group (Table S6 values: carboxylate 4.0,
+#                      tetrazolate 4.9, phosphonate 6.5, 1,2,3-triazolate 9.3, phenoxide 9.5, pyrazolate 14.2,
+#                      imidazolate 14.5); other donors ignored
+#   mu_O_per_M         bridging inorganic O (>= 2 metals, no C/N/P/S neighbour) per metal
+#   mu_OH_frac         fraction of those with H (mu-OH or mu-OH2)
+#   term_O_per_M       terminal aqua/hydroxo O (one metal, no C/N/P/S neighbour) per metal
+#   node_nuclearity    log2 of mean SBU size in metals (joined by bridging inorganic atoms, both O of a
+#                      carboxylate, or adjacent N of an azolate)
+#   node_extended      1 if any SBU is periodic (rod, layer, 3D), else 0
+#   metal_density      metals per nm^3
+#
+#   python per_framework_descriptors.py <folder with CIFs> <out.csv>
 import sys, os, glob, numpy as np, pandas as pd
 from collections import defaultdict, deque
 from ase.io import read

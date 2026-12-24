@@ -1,13 +1,9 @@
-"""Rule-based consistency checks on the evidence audit (Data file 1, sheet audit); Section 2.2 and SI S1.
-
-Checks: controlled vocabularies; feature type and split present for every predictive (P) study; derived
-evidence level consistent with label source and prospective test; no test R2 above 1; unique identifiers and
-DOIs; publication years within the search window. Non-predictive studies may carry model fields where they
-train and test a model (for example an LLM extraction study that fits a classifier); those fields are not
-used in the statistics of the predictive studies.
-
-Usage: python audit_checks.py data/Data_file_1_evidence_audit.xlsx   (exit status 1 if any check fails)
-"""
+# Sanity checks on the audit sheet of Data file 1 (Section 2.2, SI S1): allowed values, feature type and split
+# filled in for P studies, evidence level agrees with label source / prospective test, R2 <= 1, no repeated
+# ids or DOIs, years 2019-2026. Some non-P studies also have model fields (e.g. an LLM extraction paper that
+# fits a classifier); we don't count those in the predictive statistics.
+#   python audit_checks.py data/Data_file_1_evidence_audit.xlsx
+# Exits with 1 if anything fails.
 import sys, pandas as pd
 
 def main(path):

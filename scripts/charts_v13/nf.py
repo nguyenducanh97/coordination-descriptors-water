@@ -1,4 +1,4 @@
-"""Shared style for the new figures (matches deposit figs/common.py: Liberation Sans or Arial, 6.5-8 pt)."""
+# Shared style for the new figures (matches deposit figs/common.py: Liberation Sans or Arial, 6.5-8 pt).
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt, numpy as np, os, json
 from matplotlib.patches import FancyBboxPatch, Rectangle, Circle, Polygon, FancyArrowPatch
@@ -59,7 +59,7 @@ def write_sd(fig_name,path):
         pd.DataFrame(rd).to_excel(xw,sheet_name='README',index=False,header=False)
         for s,df in SD.get(fig_name,[]): df.to_excel(xw,sheet_name=s[:31],index=False)
 
-# ---- rich text: plain strings in the PDF, sub/superscripts recorded in a JSON registry ----
+# rich text: plain strings in the PDF, sub/superscripts recorded in a JSON registry
 import re as _re
 SS={}
 def M(s):

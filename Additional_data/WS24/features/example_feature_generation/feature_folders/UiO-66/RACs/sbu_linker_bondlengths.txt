@@ -1,4 +1,0 @@
-Mean bond length: 2.215782182437046
-Mean scaled bond length: 1.0258250844615953
-Stdev bond length: 1.4304223057953898e-15
-Stdev scaled bond length: 6.753223014464259e-16

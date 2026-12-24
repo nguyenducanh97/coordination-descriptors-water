@@ -2,7 +2,7 @@ from nf import *
 import pandas as pd, re
 W,H=183,104
 f=fig(W,H); c=canvas(f); NAME='Figure S6'
-# ======== row 1 ========
+# row 1
 title(c,0,0,'a','Physisorbed water binds near its condensation enthalpy')
 a=ax(f,3,9,82,20)
 a.set_xlim(0,520); a.set_ylim(0,1); a.set_yticks([]); a.spines['left'].set_visible(False)
@@ -32,7 +32,7 @@ b.set_yticks(range(len(rows))); b.set_yticklabels([r[0] for r in rows][::-1]); b
 b.set_xlabel('Reported R$^2$',labelpad=1)
 c.text(90,50.6,'Filled: measured labels; open: simulated. Diamond: tested on unseen frameworks or\non experiment; circle: random or in-silico split.',fontsize=6.5,va='top')
 sd(NAME,'b reported R2',pd.DataFrame([dict(model=r[0],R2_low=r[1],R2_high=r[2],labels=('measured' if r[3]=='exp' else 'simulated'),test=r[4]) for r in rows]))
-# ======== row 2 ========
+# row 2
 title(c,0,57,'c','Where water labels come from')
 box(c,0,63,86,41)
 img(c,os.path.join(ROOT,'charts_v13','renders','mof801_wet_tr.png'),2.5,65.5,w=27,h=24,card=True)

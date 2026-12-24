@@ -1,9 +1,9 @@
-"""Fig. 6e: GPT-4 Reticular Chemist (Zheng et al., Angew. Chem. Int. Ed. 62 (2023) e202311983, Table 1):
-reaction temperature against experiment number for the 23 representative human-run experiments, colour = BTB-X linker,
-marker = modulator. Right: 2D skeletal formulae of the four BTB-X linkers (Fig. S1 and Section S2.1 of the SI of that paper):
-H3BTB-H = 1,3,5-tris(4-carboxyphenyl)benzene; H3BTB-oF = 4-[3,5-bis(4-carboxy-3-fluorophenyl)phenyl]-2-fluorobenzoic acid
-(F ortho to the carboxylate); H3BTB-mF = 5'-(4-carboxy-2-fluorophenyl)-2,2''-difluoro-[1,1':3',1''-terphenyl]-4,4''-dicarboxylic
-acid (F meta to the carboxylate); H3BTB-CH3 = 4,4',4''-(2,4,6-trimethylbenzene-1,3,5-triyl)tribenzoic acid."""
+# Fig. 6e: GPT-4 Reticular Chemist (Zheng et al., Angew. Chem. Int. Ed. 62 (2023) e202311983, Table 1):
+# reaction temperature against experiment number for the 23 representative human-run experiments, colour = BTB-X linker,
+# marker = modulator. Right: 2D skeletal formulae of the four BTB-X linkers (Fig. S1 and Section S2.1 of the SI of that paper):
+# H3BTB-H = 1,3,5-tris(4-carboxyphenyl)benzene; H3BTB-oF = 4-[3,5-bis(4-carboxy-3-fluorophenyl)phenyl]-2-fluorobenzoic acid
+# (F ortho to the carboxylate); H3BTB-mF = 5'-(4-carboxy-2-fluorophenyl)-2,2''-difluoro-[1,1':3',1''-terphenyl]-4,4''-dicarboxylic
+# acid (F meta to the carboxylate); H3BTB-CH3 = 4,4',4''-(2,4,6-trimethylbenzene-1,3,5-triyl)tribenzoic acid.
 import sys, os
 HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0, HERE)
 from nf import *
@@ -40,7 +40,7 @@ for lab, m in [('FA', 'o'), ('TFA', 's'), ('FA/HCl', '^'), ('FA/H$_2$O', 'D')]:
     k0.text(x + 1.3, 3.0, lab, fontsize=5.8, va='center')
     x += {'o': 5.6, 's': 6.6, '^': 9.4}.get(m, 0)
 
-# ---------- linker key: 2D skeletal formulae ----------
+# linker key: 2D skeletal formulae
 k = ax(f, 54.0, 0, 36.0, 43); k.set_xlim(0, 36); k.set_ylim(0, 43); k.axis('off'); k.set_aspect('equal')
 r, b, st = 1.42, 1.15, 1.05   # ring radius, inter-ring bond, carboxylate stub (mm)
 LW = 0.55

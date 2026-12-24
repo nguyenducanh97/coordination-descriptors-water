@@ -1,5 +1,5 @@
-"""Cut coordination fragments from experimental CIFs (WS14/WS24 sets) for VESTA rendering.
-Crystal coordinates are kept; periodic images are unwrapped along bonds (ASE neighbour list)."""
+# Cut coordination fragments from experimental CIFs (WS14/WS24 sets) for VESTA rendering.
+# Crystal coordinates are kept; periodic images are unwrapped along bonds (ASE neighbour list).
 import warnings, numpy as np, os
 warnings.filterwarnings('ignore')
 from ase.io import read, write

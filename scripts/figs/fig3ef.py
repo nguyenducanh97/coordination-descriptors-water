@@ -1,10 +1,10 @@
-"""Fig. 2e (schematic: hydroxide attack at the metal vs proton attack at the donor; VESTA renders) and Fig. 2f (pH window, Leus et al. 2016; Data file 2 sheet pH_window_Leus2016)."""
+# Fig. 2e (schematic: hydroxide attack at the metal vs proton attack at the donor; VESTA renders) and Fig. 2f (pH window, Leus et al. 2016; Data file 2 sheet pH_window_Leus2016).
 exec(open('common.py').read())
 import pandas as pd, matplotlib.image as mpimg, matplotlib.colors as mcol
 from matplotlib.patches import FancyArrowPatch
 REN='../structures/renders/'
 CA,CC='#009E73','#0072B2'
-# ---------- 3e ----------
+# 3e
 f=fig(92,33); a=ax(f,0,0,92,33); a.set_xlim(0,92); a.set_ylim(0,33); a.axis('off')
 def img(name,x,y,w):
     im=mpimg.imread(REN+name); h=w*im.shape[0]/im.shape[1]; a.imshow(im,extent=(x,x+w,y,y+h),zorder=2); return h
@@ -35,7 +35,7 @@ a.text(58.5,11.6,'Azolate, pK$_a$ ≈ 14',fontsize=6.2,ha='left',va='center',fon
 a.text(58.5,7.8,'strong base: holds against OH$^{-}$,',fontsize=5.8,ha='left',va='center')
 a.text(58.5,4.6,'but acid protonates the donor',fontsize=5.8,ha='left',va='center')
 save(f,'F3e')
-# ---------- 3f ----------
+# 3f
 W=pd.read_excel('../data/Data_file_2_descriptors_sorbents_credit.xlsx',sheet_name='pH_window_Leus2016',nrows=8)
 order=['MIL-101(Cr)','UiO-66','NH2-UiO-66','UiO-67','MIL-53(Al)','NH2-MIL-101(Al)','Cu-BTC','ZIF-8']
 W=W.set_index('framework').loc[order]

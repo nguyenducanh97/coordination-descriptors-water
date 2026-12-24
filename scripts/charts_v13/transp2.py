@@ -1,5 +1,5 @@
-"""Full transparency for VESTA renders: every connected region of background white (outer and enclosed pores) becomes
-transparent; small white specks (sphere highlights, H atoms) are kept. Edge pixels get partial alpha (white keyed out)."""
+# Full transparency for VESTA renders: every connected region of background white (outer and enclosed pores) becomes
+# transparent; small white specks (sphere highlights, H atoms) are kept. Edge pixels get partial alpha (white keyed out).
 import sys, numpy as np
 from PIL import Image
 from scipy import ndimage as ndi

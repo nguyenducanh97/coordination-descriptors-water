@@ -1,6 +1,6 @@
-"""Write the source data for every figure: one Excel file per figure, one sheet per chart panel.
-Run after run_all.sh. Usage: python make_source_data.py OUTPUT_FOLDER
-Schematic, structure and mechanism panels have no sheet; each workbook's README lists them."""
+# One Excel file of source data per figure, one sheet per panel. Run after run_all.sh.
+#   python make_source_data.py OUTPUT_FOLDER
+# Schematics, structures and mechanisms get no sheet (noted in each README).
 import json, sys, os, glob
 import pandas as pd
 from openpyxl import Workbook

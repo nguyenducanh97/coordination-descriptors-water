@@ -1,4 +1,4 @@
-"""Minimal 2D skeletal drawing helpers (mm coordinates on the canvas axes, y down)."""
+# Minimal 2D skeletal drawing helpers (mm coordinates on the canvas axes, y down).
 import numpy as np
 from nf import DK
 def ring(c,cx,cy,n,r,rot=0,lw=0.8,col=DK):

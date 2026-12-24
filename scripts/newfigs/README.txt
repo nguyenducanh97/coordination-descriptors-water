@@ -1,3 +1,4 @@
+Figure numbers in this file are those in use when the scripts were written; the main README gives the numbers of the submitted manuscript.
 Figures 3, S6 and 13 of the submitted manuscript (fig3.py, fig8.py and fig11.py; added 9 Dec 2026).
 fragments.py   cuts coordination fragments (CAU-10 Al-OH chain; Zr6 nodes of MOF-801, MOF-802, MOF-841, DUT-67; Zn-imidazolate of ZIF-8; Zn4O node of MOF-5)
                from experimental CIFs of the WS24 data set (Zenodo 12110918, WS14s/WS24s CIFs) and of MOF-5, keeping crystallographic positions.

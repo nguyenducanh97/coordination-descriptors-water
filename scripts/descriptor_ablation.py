@@ -1,40 +1,30 @@
-"""Descriptor-ablation benchmark for the coordination-descriptor framework (Table 2; Tables S5, S16; Section 10.1).
-
-Questions
-  1. Do the tabulated per-metal descriptors of Table 3 (first hydrolysis constant log K11 and water-exchange
-     rate constant k_ex) improve prediction for metals that a model has not seen?
-  2. Do per-framework versions of the Table 2 quantities, computed from the crystal structures
-     (per_framework_descriptors.py: node nuclearity and periodicity, bridging inorganic O, terminal aqua/hydroxo O,
-     coordination number, donor type and donor pKa, metal density), do better?
-  3. Are the answers robust to the model (gradient-boosted trees vs regularised linear models), to the missing
-     k_ex values (log K11 alone; complete-case subsets) and to the oxidation states assumed for WS24?
-
-Datasets
-  WS24 (Terrones et al., J. Am. Chem. Soc. 146 (2024) 20333; Zenodo record 12110918; not redistributed):
-    features/features_and_labels.csv and the CIFs of data_sets/WS24s and data_sets/WS14s. Target: stable
-    (Burtch label 3 or 4) versus unstable (1 or 2). Frameworks whose metal-centred RACs average over two metals,
-    or whose centre is not a metal, are left out (944 of 1,092 remain).
-  The 301 compiled water sorbents of Data file 2 (sheet S7_sorbents). Target: step position alpha.
-
-Feature sets
-  B0  geometry + charge/identity baseline (WS24: 11 Zeo++ descriptors, assigned metal charge, depth-0 metal-centred
-      and linker-connecting-atom RACs; sorbents: charge, atomic number, Pauling electronegativity, donor, mixed flag)
-  B1  B0 + log K11 + log10 k_ex (Table 3; missing where not tabulated)      B1a  B0 + log K11 only
-  B2  B0 + per-framework descriptors (WS24 only)                             B3   B2 + log K11 + log10 k_ex
-  R0  Zeo++ + all RACs + charge (the feature space of the WS24 study)        R2   R0 + per-framework descriptors
-Models
-  hgb     scikit-learn HistGradientBoosting, fixed hyperparameters (missing values allowed)
-  linear  L2-regularised logistic regression (WS24) or ridge regression (sorbents); median imputation with
-          missing-value indicators, standardisation, penalty chosen by inner 5-fold cross-validation on the
-          training fold only
-Splits: random (5-fold, 5 repeats, predictions averaged), by metal (leave-one-metal-out) and, for WS24, by structural
-cluster (leave-one-cluster-out over 20 k-means clusters of the standardised Zeo++ and RAC features; Meredig et al. 2018). Out-of-fold predictions
-are pooled; 95% intervals and differences from 1,000 paired bootstrap resamples.
-Oxidation-state sensitivity (WS24): (i) as assigned (Fe(III), Co/Ni/Cu/Mn/Zn(II), Ln(III), U as uranyl);
-(ii) Fe as Fe(II); (iii) frameworks of Fe, Co, Mn, Cu, Ce and V, whose oxidation state is ambiguous, left out.
-
-Usage: python descriptor_ablation.py <features_and_labels.csv> <ws24_per_framework_descriptors.csv> <Data_file_2.xlsx> <outdir>
-"""
+# Descriptor ablation for Table S16 (main-text Table 1; Sections 4.3 and S3.5).
+#
+# What we want to know: do log K11 and k_ex (main-text Table 2) help for metals the model hasn't seen; do
+# per-framework descriptors from the crystal structures (per_framework_descriptors.py) do better; and does the
+# answer change with the model, with the missing k_ex values, or with the oxidation states assumed for WS24.
+#
+# Data: WS24 (Terrones et al., JACS 146 (2024) 20333, Zenodo 12110918, not included here), using
+# features_and_labels.csv and the WS24s/WS14s CIFs; stable = Burtch label 3 or 4. MOFs with RACs averaged over
+# two metals or a non-metal centre are dropped, leaving 944 of 1,092. Also the 301 sorbents of Data file 2
+# (S7_sorbents), target = step position alpha.
+#
+# Feature sets:
+#   B0   geometry + charge/identity (WS24: 11 Zeo++ descriptors, metal charge, depth-0 metal-centred and
+#        linker-connecting-atom RACs; sorbents: charge, Z, Pauling electronegativity, donor, mixed flag)
+#   B1   B0 + log K11 + log10 k_ex (NaN if not tabulated);  B1a  B0 + log K11 only
+#   B2   B0 + per-framework descriptors (WS24 only);  B3  B2 + log K11 + log10 k_ex
+#   R0   Zeo++ + all RACs + charge, as in the WS24 paper;  R2  R0 + per-framework descriptors
+#
+# Models: HistGradientBoosting with fixed hyperparameters (hgb), and L2 logistic (WS24) or ridge (sorbents)
+# with median imputation, missing flags, scaling and inner 5-fold CV for the penalty (linear).
+# Splits: random 5-fold x 5 (predictions averaged), leave-one-metal-out, and for WS24 leave-one-cluster-out
+# over 20 k-means clusters of Zeo++ and RAC features (Meredig et al. 2018). Out-of-fold predictions pooled,
+# 95% CIs and differences from 1,000 paired bootstraps.
+# Oxidation states: (i) as assigned (Fe(III), Co/Ni/Cu/Mn/Zn(II), Ln(III), U as uranyl), (ii) Fe as Fe(II),
+# (iii) drop Fe, Co, Mn, Cu, Ce and V.
+#
+#   python descriptor_ablation.py <features_and_labels.csv> <ws24_per_framework_descriptors.csv> <Data_file_2.xlsx> <outdir>
 import sys, os, warnings, numpy as np, pandas as pd, openpyxl
 from threadpoolctl import threadpool_limits
 from sklearn.ensemble import HistGradientBoostingClassifier, HistGradientBoostingRegressor
@@ -141,7 +131,7 @@ def main(ws_csv, pf_csv, xlsx, outdir):
     s5 = sheet(wb, 'Table3_metal_nodes'); s5 = s5[s5.ion.notna()].set_index('ion')
     rows = []; info = {}
     with threadpool_limits(1):
-        # ---------------- 301 sorbents
+        # 301 sorbents
         s7 = sheet(wb, 'S7_sorbents'); s7 = s7[s7.material.notna()].reset_index(drop=True)
         m1 = s7.metal.str.split(',').str[0].str.strip()
         ions = [(f'{m}{z}+' if (',' not in mm and f'{m}{z}+' in s5.index) else '') for m, z, mm in zip(m1, s7.z, s7.metal)]
@@ -156,7 +146,7 @@ def main(ws_csv, pf_csv, xlsx, outdir):
                                 donor=int(s7.donorN.notna().sum()))
         run(rows, '301 sorbents step position', 'all 301 sorbents', s7, 'alpha', 'reg', ['random','metal'], ['hgb','linear'], ['B0','B1','B1a'], FSs, bs)
         run(rows, '301 sorbents step position', 'log K11 tabulated', s7[s7.logK11.notna()].reset_index(drop=True), 'alpha', 'reg', ['metal'], ['hgb','linear'], ['B0','B1','B1a'], FSs, bs)
-        # ---------------- WS24
+        # WS24
         D, ws = ws24_frame(ws_csv, pf_csv, s5)
         GEO = ['Di','Df','Dif','VSA','GSA','VPOV','GPOV','POAV_vol_frac','PONAV_vol_frac','GPOAV','GPONAV']
         ATOM = ['mc-Z-0-all','mc-chi-0-all','mc-T-0-all','mc-S-0-all','lc-Z-0-all','lc-chi-0-all']

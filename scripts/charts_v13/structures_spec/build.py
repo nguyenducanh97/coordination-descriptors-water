@@ -1,5 +1,5 @@
-"""Idealised Al(III) hydrolysis species for the speciation schematic (Fig. 12a): bond lengths Al-O 1.90 (octahedral), 1.77 (tetrahedral), O-H 0.96 A.
-The gibbsite-type layer is an ideal dioctahedral Al(OH)3 sheet (Al-Al 2.9 A), the building unit of the hydroxide floc."""
+# Idealised Al(III) hydrolysis species for the speciation schematic (Fig. 12a): bond lengths Al-O 1.90 (octahedral), 1.77 (tetrahedral), O-H 0.96 A.
+# The gibbsite-type layer is an ideal dioctahedral Al(OH)3 sheet (Al-Al 2.9 A), the building unit of the hydroxide floc.
 import numpy as np
 def wr(fn,at,title):
     open(fn,'w').write('%d\n%s\n'%(len(at),title)+''.join('%s %.4f %.4f %.4f\n'%(e,*p) for e,p in at))

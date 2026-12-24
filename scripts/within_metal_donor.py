@@ -1,9 +1,9 @@
-"""Within-metal comparison of water stability by donor class in WS24 (944 single-metal frameworks, 44 metals).
-Usage: python within_metal_donor.py <features_and_labels.csv> <ws24_per_framework_descriptors.csv> <Data_file_2.xlsx> <outdir>
-Donor classes from the per-framework descriptors: carboxylate (>=50% carboxylate O donors, <20% N donors); azolate (>=50% N donors,
-mean donor pKa >= 9: imidazolate, pyrazolate, triazolate); other N-donor (>=50% N donors otherwise: pyridyl, tetrazolate); mixed (rest).
-Stable = Burtch label 3 or 4. Mantel-Haenszel test over the metals with >=25 frameworks that contain both classes; logistic model with
-metal fixed effects and standardised pore descriptors (Di, Df, Dif, GPOV), bootstrap 95% CI (1,000 resamples, seed 20261208)."""
+# Water stability by donor class, compared within the same metal (WS24, 944 single-metal MOFs, 44 metals).
+#   python within_metal_donor.py <features_and_labels.csv> <ws24_per_framework_descriptors.csv> <Data_file_2.xlsx> <outdir>
+# Classes: carboxylate (>=50% carboxylate O, <20% N); azolate (>=50% N and mean donor pKa >= 9, i.e.
+# imidazolate, pyrazolate, triazolate); other N-donor (>=50% N otherwise, pyridyl or tetrazolate); mixed.
+# Stable = Burtch 3 or 4. Mantel-Haenszel over metals with >=25 MOFs and both classes, plus a logistic model
+# with metal fixed effects and scaled pore descriptors (Di, Df, Dif, GPOV), 1,000 bootstraps, seed 20261208.
 import sys, os, json, numpy as np, pandas as pd, openpyxl
 from scipy.stats import chi2
 from sklearn.linear_model import LogisticRegression
