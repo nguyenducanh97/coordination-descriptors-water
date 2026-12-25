@@ -1,6 +1,8 @@
 # Data and code for: Teaching AI the metal–ligand bond: coordination descriptors for water harvesting and treatment materials
 
-Duc Anh Nguyen, Hongrae Im and Am Jang, Department of Global Smart City, Sungkyunkwan University (SKKU). Coordination Chemistry Reviews (submitted).
+## Abstract
+Artificial intelligence (AI) is increasingly used to find coordination materials for water harvesting and treatment, but it is rarely told anything about the metal–ligand bond. Yet water hydrolyzes this bond, vapor uptake begins at the first binding site, and metal centers capture or degrade contaminants. This review asks what AI must be taught about the bond and which descriptors transfer to a metal it has never seen. We combine 18,313 stability constants, bond lengths from 978 frameworks, computed binding energies, isotherms of 301 water sorbents, and the bonds of metals to contaminants. One metal forms several bonds that rank differently: among six divalent ions, Cu2+ binds a glycinate ligand most strongly but the first adsorbed water most weakly. When a metal was hidden from a model, one measured glycinate constant taught more than 11 atomic properties (mean error 1.62 against 1.93 log units). Acetate constants measured in solution ranked the water stability of carboxylate frameworks and followed the binding of seven divalent metals to ferric hydroxide (r2 = 0.94). In treatment, affinity depends on the bond gained minus the bond to hydroxide lost, which can explain why La3+ holds phosphate tightly through a weak bond. Published models seldom use this knowledge: of 268 predictive models outside coagulation, 84% name a metal site, but only 14% receive a coordination descriptor. We translate the chemistry into descriptors and design rules for harvesting, capture, catalysis, and coagulation, and show where large language models (LLMs) and agents can supply the missing data.
+
 
 ## Files
 - `Data_file_1_evidence_audit.xlsx`: evidence audit of the 648 audited records (584 primary studies and 64 reviews). Sheets: README (column definitions and conventions), audit (one row per record, coded from the full text), corrections (the records recoded after a further reading in December 2026, with old and new values), excluded (the 161 records not retrieved or excluded at eligibility, with route, stage and reason) and search_and_flow (the nine OpenAlex queries and the record flow).
@@ -16,7 +18,7 @@ Duc Anh Nguyen, Hongrae Im and Am Jang, Department of Global Smart City, Sungkyu
 - Other methods (targeted searches and citation chaining): 143 assessed (73 outside the scope, 3 preprints without a peer-reviewed version); 67 included.
 - Audited: 648 records (584 primary studies and 64 reviews).
 
-## Contents of scripts/
+## Contents of scripts
 - `audit_checks.py`: 20 rule-based consistency checks on Data file 1 (controlled vocabularies, required fields of predictive studies, derived evidence level against label source and prospective test, R2 <= 1, unique identifiers and DOIs, years 2019-2026); exits with status 1 if any check fails.
 - `per_framework_descriptors.py`: per-framework coordination descriptors (coordination number, donor type and donor pKa, bridging and terminal inorganic O, node nuclearity and periodicity, metal density) from the WS24 CIFs (data_sets.zip of Zenodo record 12110918, folders WS24s/CIFs and WS14s/CIFs); needs ASE. Output = sheet S16_framework_descriptors of Data file 2.
 - `descriptor_ablation.py`: descriptor-ablation benchmark of Table S16. Trains gradient-boosted trees and regularised linear models with and without the per-metal descriptors of main-text Table 2 and the per-framework descriptors, under random, leave-one-metal-out and leave-one-cluster-out splits, with oxidation-state and k_ex sensitivity tests, on WS24 water-stability labels (Terrones et al., J. Am. Chem. Soc. 146 (2024) 20333; features.zip of Zenodo record 12110918) and on the step positions of the 301 sorbents of Table S7; writes descriptor_ablation_results.csv and descriptor_ablation_coverage.csv.
@@ -38,12 +40,18 @@ Duc Anh Nguyen, Hongrae Im and Am Jang, Department of Global Smart City, Sungkyu
 - `make_source_data.py`: collects those values into one Excel file per figure (`Source data/Figure 1.xlsx` ... `Figure S7.xlsx`), one sheet per data panel; the scripts in `newfigs/` and `charts_v13/` write their own workbooks. The scripts name the workbooks by the earlier figure numbers; `Source_data/` holds them under the numbers of the submitted manuscript: 11 main figures (Fig. 1 is a schematic) and 15 supplementary figures.
 - `data/`: the two data files and `coag_setting.csv` (setting of each coagulation study, by corpus_id: plant operation, jar tests or electrocoagulation).
 
-## Notes
-- Only peer-reviewed records read in full are audited. Statistics describe the literature that the search terms reach.
-- Sorbent step positions and capacities in Table S7 were taken from the public database released with Oppenheim & Dincă, J. Am. Chem. Soc. 146 (2024) 20615 (https://doi.org/10.1021/jacs.4c02743); node charges were assigned in this work, and each entry is cited to the original publication that reported the isotherm.
-- Stability constants come from the consolidated table of Onawole et al., Mol. Inform. 45 (2026) e70064 (https://doi.org/10.1002/minf.70064), which merges IUPAC, NIST SRD 46 and literature records; its sources include Karunaratne et al. (https://doi.org/10.1021/acs.jcim.5c01546) and Zahariev et al. (https://doi.org/10.1063/5.0176000). Please cite them when you use the values. Ionic strength is not resolved in the source.
-- Water-stability labels, crystal structures and features: WS24, from G. Terrones, S.-P. Huang, M. Rivera, S. Yue, A. Hernandez and H.J. Kulik, "Metal-Organic Framework Stability in Water and Harsh Environments from Data-Driven Models Trained on the Diverse WS24 Data Set", J. Am. Chem. Soc. 146 (2024) 20333 (https://doi.org/10.1021/jacs.4c05879); data at https://doi.org/10.5281/zenodo.12110918 (CC BY 4.0). The original files are not copied here. To rerun `per_framework_descriptors.py`, `ws24_bond_lengths.py`, `descriptor_ablation.py`, `within_metal_donor.py` or `newfigs/fragments.py`, download `data_sets.zip` (CIF files) and `features.zip` (features and labels) from that record. The values derived from them are in Data files 2 and 3.
-- Binding enthalpies: Lee et al., Chem. Mater. 27 (2015) 668 (https://doi.org/10.1021/cm502760q), and J.D. Howe, thesis, UC Berkeley, 2014 (https://escholarship.org/uc/item/4wv876d5).
-- Bonds to contaminants: anion constants from the databases minteq.v4, ThermoChimie and llnl distributed with PHREEQC (https://doi.org/10.3133/tm6A43); surface constants from Dzombak and Morel, Surface Complexation Modeling: Hydrous Ferric Oxide, Wiley, 1990; phosphate isotherms from the dataset of Wu et al., ACS ES&T Eng. 3 (2023) 1135 (https://doi.org/10.1021/acsestengg.3c00001; MIT licence).
-- Licence: CC BY 4.0.
+## Citation
+```
+Teaching AI the metal–ligand bond: coordination descriptors for water harvesting and treatment materials.
+├── DOI:
+├── Duc Anh Nguyen#, Hongrae Im, Am Jang* (#first author, *corresponding author)
+├── Department of Global Smart City, Sungkyunkwan University (SKKU), 2066, Seobu-ro, Jangan-gu, Suwon, Gyeonggi-do, 16419, Republic of Korea.
+├── Contact information: nguyenducanh@g.skku.edu (+8210-2816-9711)
+```
 
+## Best regards
+```
+We know that we may have made mistakes. However, if you have read this far, you have already made our day.
+We are deeply grateful for the support that has carried this study to this point, and we appreciate it more than words can express.
+We sincerely hope to be given the opportunity to address your valuable questions and comments.
+```
